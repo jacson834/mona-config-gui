@@ -22,7 +22,7 @@ const PublicationConfigForm: React.FC<PublicationConfigFormProps> = ({ config, o
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-2">
-          <Label htmlFor="server">Server Name</Label>
+          <Label htmlFor="server">Nome do Servidor</Label>
           <Input
             id="server"
             value={config.server}
@@ -32,7 +32,7 @@ const PublicationConfigForm: React.FC<PublicationConfigFormProps> = ({ config, o
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="segments">HLS Segments</Label>
+          <Label htmlFor="segments">Segmentos HLS</Label>
           <Input
             id="segments"
             type="number"
@@ -40,11 +40,11 @@ const PublicationConfigForm: React.FC<PublicationConfigFormProps> = ({ config, o
             onChange={(e) => updateConfig('segments', parseInt(e.target.value) || 0)}
             placeholder="0"
           />
-          <p className="text-sm text-gray-500">0 = disabled, 4 = default for HLS</p>
+          <p className="text-sm text-gray-500">0 = desabilitado, 4 = padrão para HLS</p>
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="duration">Segment Duration</Label>
+          <Label htmlFor="duration">Duração do Segmento</Label>
           <Input
             id="duration"
             type="number"
@@ -52,7 +52,7 @@ const PublicationConfigForm: React.FC<PublicationConfigFormProps> = ({ config, o
             onChange={(e) => updateConfig('duration', parseInt(e.target.value) || 0)}
             placeholder="0"
           />
-          <p className="text-sm text-gray-500">0 = minimized to key-frame interval</p>
+          <p className="text-sm text-gray-500">0 = minimizado para intervalo de key-frame</p>
         </div>
       </div>
 
@@ -62,7 +62,7 @@ const PublicationConfigForm: React.FC<PublicationConfigFormProps> = ({ config, o
           checked={config.append}
           onCheckedChange={(checked) => updateConfig('append', checked)}
         />
-        <Label htmlFor="append">Append to existing recordings (instead of overriding)</Label>
+        <Label htmlFor="append">Anexar às gravações existentes (em vez de sobrescrever)</Label>
       </div>
     </div>
   );

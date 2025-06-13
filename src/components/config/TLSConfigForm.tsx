@@ -21,7 +21,7 @@ const TLSConfigForm: React.FC<TLSConfigFormProps> = ({ config, onChange }) => {
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-2">
-          <Label htmlFor="certificat">Certificate File</Label>
+          <Label htmlFor="certificat">Arquivo de Certificado</Label>
           <Input
             id="certificat"
             value={config.certificat}
@@ -31,7 +31,7 @@ const TLSConfigForm: React.FC<TLSConfigFormProps> = ({ config, onChange }) => {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="key">Key File</Label>
+          <Label htmlFor="key">Arquivo de Chave</Label>
           <Input
             id="key"
             value={config.key}
@@ -43,7 +43,7 @@ const TLSConfigForm: React.FC<TLSConfigFormProps> = ({ config, onChange }) => {
 
       <div className="bg-blue-50 p-4 rounded-lg">
         <p className="text-sm text-blue-800">
-          <strong>Note:</strong> HTTPS and RTMPS servers will be disabled if TLS certificate and key files are missing.
+          <strong>Nota:</strong> Os servidores HTTPS e RTMPS serão desabilitados se os arquivos de certificado e chave TLS estiverem ausentes.
         </p>
       </div>
     </div>

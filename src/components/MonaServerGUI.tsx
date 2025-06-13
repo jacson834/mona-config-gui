@@ -1,16 +1,17 @@
-
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Server, Settings, FileText, Shield, Globe, Radio } from "lucide-react";
+import { Server, Settings, FileText, Shield, Globe, Radio, Monitor, Activity } from "lucide-react";
 import GeneralConfigForm from "./config/GeneralConfigForm";
 import LogsConfigForm from "./config/LogsConfigForm";
 import TLSConfigForm from "./config/TLSConfigForm";
 import NetConfigForm from "./config/NetConfigForm";
 import PublicationConfigForm from "./config/PublicationConfigForm";
 import ServersConfigForm from "./config/ServersConfigForm";
+import SignalPreviewPanel from "./panels/SignalPreviewPanel";
+import NetworkMonitorPanel from "./panels/NetworkMonitorPanel";
 import { MonaServerConfig } from "@/types/monaConfig";
 
 const MonaServerGUI = () => {
@@ -131,7 +132,21 @@ const MonaServerGUI = () => {
     },
   });
 
-  const [serverStatus] = useState("stopped");
+  const [serverStatus] = useState("parado");
+  const [serverIP, setServerIP] = useState("192.168.1.100");
+
+  useEffect(() => {
+    // Simular detecção do IP da máquina
+    const detectIP = async () => {
+      try {
+        // Em um ambiente real, isso seria detectado automaticamente
+        setServerIP("192.168.1.100");
+      } catch (error) {
+        console.log("Erro ao detectar IP:", error);
+      }
+    };
+    detectIP();
+  }, []);
 
   const updateConfig = (section: keyof MonaServerConfig, newConfig: any) => {
     setConfig(prev => ({
@@ -141,7 +156,7 @@ const MonaServerGUI = () => {
   };
 
   const generateConfigFile = () => {
-    console.log("Generated configuration:", config);
+    console.log("Configuração gerada:", config);
     // Aqui seria implementada a lógica para gerar o arquivo .ini
   };
 
@@ -154,26 +169,31 @@ const MonaServerGUI = () => {
             <div className="flex items-center space-x-4">
               <div className="flex items-center space-x-2">
                 <Server className="h-8 w-8 text-blue-600" />
-                <h1 className="text-3xl font-bold text-gray-900">Mona Server Configuration</h1>
+                <h1 className="text-3xl font-bold text-gray-900">Configuração do Mona Server</h1>
               </div>
-              <Badge variant={serverStatus === "running" ? "default" : "secondary"} className="text-sm">
-                {serverStatus === "running" ? "Running" : "Stopped"}
+              <Badge variant={serverStatus === "executando" ? "default" : "secondary"} className="text-sm">
+                {serverStatus === "executando" ? "Executando" : "Parado"}
               </Badge>
             </div>
             <div className="flex space-x-2">
               <Button variant="outline" onClick={generateConfigFile}>
                 <FileText className="h-4 w-4 mr-2" />
-                Export Config
+                Exportar Config
               </Button>
               <Button>
                 <Server className="h-4 w-4 mr-2" />
-                Start Server
+                Iniciar Servidor
               </Button>
             </div>
           </div>
           <p className="text-gray-600 mt-2">
-            Configure your Mona Server settings with this intuitive interface
+            Configure seu Mona Server com esta interface intuitiva
           </p>
+        </div>
+
+        {/* Signal Preview Panel */}
+        <div className="mb-6">
+          <SignalPreviewPanel />
         </div>
 
         {/* Configuration Tabs */}
@@ -181,7 +201,7 @@ const MonaServerGUI = () => {
           <TabsList className="grid w-full grid-cols-6 lg:grid-cols-6">
             <TabsTrigger value="general" className="flex items-center space-x-2">
               <Settings className="h-4 w-4" />
-              <span className="hidden sm:inline">General</span>
+              <span className="hidden sm:inline">Geral</span>
             </TabsTrigger>
             <TabsTrigger value="logs" className="flex items-center space-x-2">
               <FileText className="h-4 w-4" />
@@ -193,24 +213,24 @@ const MonaServerGUI = () => {
             </TabsTrigger>
             <TabsTrigger value="network" className="flex items-center space-x-2">
               <Globe className="h-4 w-4" />
-              <span className="hidden sm:inline">Network</span>
+              <span className="hidden sm:inline">Rede</span>
             </TabsTrigger>
             <TabsTrigger value="publication" className="flex items-center space-x-2">
               <Radio className="h-4 w-4" />
-              <span className="hidden sm:inline">Publication</span>
+              <span className="hidden sm:inline">Publicação</span>
             </TabsTrigger>
             <TabsTrigger value="servers" className="flex items-center space-x-2">
               <Server className="h-4 w-4" />
-              <span className="hidden sm:inline">Servers</span>
+              <span className="hidden sm:inline">Servidores</span>
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="general">
             <Card>
               <CardHeader>
-                <CardTitle>General Configuration</CardTitle>
+                <CardTitle>Configurações Gerais</CardTitle>
                 <CardDescription>
-                  Basic server settings and resource allocation
+                  Configurações básicas do servidor e alocação de recursos
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -225,9 +245,9 @@ const MonaServerGUI = () => {
           <TabsContent value="logs">
             <Card>
               <CardHeader>
-                <CardTitle>Logging Configuration</CardTitle>
+                <CardTitle>Configuração de Logs</CardTitle>
                 <CardDescription>
-                  Configure log file settings and rotation policies
+                  Configure as definições de arquivos de log e políticas de rotação
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -242,9 +262,9 @@ const MonaServerGUI = () => {
           <TabsContent value="tls">
             <Card>
               <CardHeader>
-                <CardTitle>TLS Configuration</CardTitle>
+                <CardTitle>Configuração TLS</CardTitle>
                 <CardDescription>
-                  SSL/TLS certificate and key file paths
+                  Caminhos dos arquivos de certificado e chave SSL/TLS
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -259,16 +279,19 @@ const MonaServerGUI = () => {
           <TabsContent value="network">
             <Card>
               <CardHeader>
-                <CardTitle>Network Configuration</CardTitle>
+                <CardTitle>Configuração de Rede</CardTitle>
                 <CardDescription>
-                  Socket buffer sizes and network parameters
+                  Tamanhos de buffer de socket e parâmetros de rede
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <NetConfigForm 
-                  config={config.net} 
-                  onChange={(newConfig) => updateConfig('net', newConfig)} 
-                />
+                <div className="space-y-6">
+                  <NetConfigForm 
+                    config={config.net} 
+                    onChange={(newConfig) => updateConfig('net', newConfig)} 
+                  />
+                  <NetworkMonitorPanel />
+                </div>
               </CardContent>
             </Card>
           </TabsContent>
@@ -276,9 +299,9 @@ const MonaServerGUI = () => {
           <TabsContent value="publication">
             <Card>
               <CardHeader>
-                <CardTitle>Publication Configuration</CardTitle>
+                <CardTitle>Configuração de Publicação</CardTitle>
                 <CardDescription>
-                  Media stream and publication settings
+                  Configurações de stream de mídia e publicação
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -293,14 +316,15 @@ const MonaServerGUI = () => {
           <TabsContent value="servers">
             <Card>
               <CardHeader>
-                <CardTitle>Server Protocols</CardTitle>
+                <CardTitle>Protocolos de Servidor</CardTitle>
                 <CardDescription>
-                  Configure individual protocol servers (HTTP, RTMP, SRT, etc.)
+                  Configure servidores de protocolo individuais (HTTP, RTMP, SRT, etc.)
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <ServersConfigForm 
                   config={config.servers} 
+                  serverIP={serverIP}
                   onChange={(newConfig) => updateConfig('servers', newConfig)} 
                 />
               </CardContent>
