@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -12,6 +13,10 @@ import PublicationConfigForm from "./config/PublicationConfigForm";
 import ServersConfigForm from "./config/ServersConfigForm";
 import SignalPreviewPanel from "./panels/SignalPreviewPanel";
 import NetworkMonitorPanel from "./panels/NetworkMonitorPanel";
+import DashboardPanel from "./dashboard/DashboardPanel";
+import ActivePublicationsPanel from "./dashboard/ActivePublicationsPanel";
+import LogViewerPanel from "./dashboard/LogViewerPanel";
+import PublicationManagerPanel from "./publications/PublicationManagerPanel";
 import { MonaServerConfig } from "@/types/monaConfig";
 
 const MonaServerGUI = () => {
